@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Information Architecture: Mechanical Keyboards — Robert Warren</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="index.html" class="logo">Robert Warren<span>.</span></a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#work">Case Studies</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="assets/files/Robert-Warren-Resume.pdf" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">Resume</a>
+      <a href="index.html#contact" class="btn btn-primary btn-sm">Get in touch</a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="cs-hero">
+  <div class="wrap">
+    <a href="index.html#work" class="back">← Back to case studies</a>
+    <p class="eyebrow">Academic · Information Architecture</p>
+    <h1>Rebuilding the Information Architecture of a Mechanical Keyboard Retailer</h1>
+    <p class="lead muted">A solo research project untangling a navigation system that changed shape on nearly every page — through content inventory, card sorting, and three rounds of tree testing.</p>
+    <div class="cs-hero-meta">
+      <div><div class="k">Project</div><div class="v">Academic (Solo)</div></div>
+      <div><div class="k">Role</div><div class="v">Researcher, Tester &amp; Designer</div></div>
+      <div><div class="k">Timeframe</div><div class="v">Jun 2021 – Aug 2021 (10 weeks)</div></div>
+      <div><div class="k">Methods</div><div class="v">Content inventory, card sorting, tree testing, usability testing</div></div>
+    </div>
+  </div>
+</section>
+
+<article class="cs-content">
+  <h2>Overview</h2>
+  <p><a href="https://mechanicalkeyboards.com/" target="_blank" rel="noopener">Mechanicalkeyboards.com</a> sells mechanical keyboards sourced from a wide range of brand manufacturers, and is known for an unusually deep catalog of limited-edition and visually distinctive boards. The site works — but its information architecture doesn't hold together: different parts of the catalog live on pages with different layouts, different color schemes, and, most disorienting of all, different navigation bars. A shopper moving from one section to the next has to re-learn where things live every time. This project set out to fix that: assess the existing IA, and design and validate a single navigation structure broad enough to cover the whole site without needing to change shape from page to page.</p>
+  <p>Tools: Figma, GlooMaps, Chalkmark, Excel, Word, PowerPoint, PDF.</p>
+
+  <h2>The problem</h2>
+  <p>The core issue wasn't a missing feature — it was inconsistency. Interacting with different parts of the site could mean landing on pages that didn't feel like they belonged to the same product, navigation included. That inconsistency put the burden of orientation back on the user every time they moved through the catalog, which is exactly what a navigation system is supposed to prevent.</p>
+
+  <h2>Step 1 — Content inventory</h2>
+  <p>I started by cataloging everything the existing navigation exposed — and everything it didn't. A large share of the site's content could be consolidated into broader, clearer categories than the ones already in use. Just as important, some genuinely valuable content was effectively hidden: pages like <em>What is a Mechanical Keyboard?</em> were exactly the kind of learning resource that sets this site apart from other keyboard retailers, but they were hard to find. Any new IA needed to make that content easy to stumble into, not just technically reachable.</p>
+
+  <div class="media-placeholder">
+    Add the content inventory spreadsheet/diagram here.
+  </div>
+
+  <h2>Step 2 — Personas &amp; scenarios</h2>
+  <p>Research (and my own experience in the space) pointed to one dividing line among mechanical keyboard shoppers: people who want to learn about mechanical keyboards, and people who already have. The category is a fairly shallow rabbit hole in terms of actual complexity, but the barrier to entry is artificially high, mostly because so few vendor sites bother to explain anything. Mechanicalkeyboards.com already served both audiences reasonably well — a deep catalog for experts, learning resources for novices — so I designed the IA around the novice persona specifically, on the logic that a structure clear enough for a newcomer would still hold up for an expert who already knows what they want.</p>
+
+  <div class="media-placeholder">
+    Add the two persona documents here (Brooklyn — Novice, Mitchell — Expert).
+  </div>
+
+  <p><strong>Brooklyn, the novice.</strong> A recently promoted, newly remote sales manager upgrading her home office. She's heard mechanical keyboards are more durable than average, but she can't find learning resources on most keyboard sites and her research stalls out. On Mechanicalkeyboards.com, the built-in educational content is what lets her actually finish her decision instead of abandoning it.</p>
+  <p><strong>Mitchell, the expert.</strong> A programmer who collects keyboards and knows exactly what he wants when his daily driver breaks. Other keyboard sites give him volume but weak filtering. What he needs from Mechanicalkeyboards.com is fast, precise search — by brand, switch type, and size — not more content to read.</p>
+
+  <h2>Step 3 — Card sort 1.0</h2>
+  <p>With the personas in place, I built a closed card sort around six candidate top-level categories broad enough to cover the whole site: <em>Products, Mechanical Keyboards, Keyboard Accessories, Learn, Creators,</em> and <em>About Us</em>.</p>
+  <p>A pilot run surfaced a problem before it could sink the real study: not every participant knew standard keyboard terminology. I added short descriptions to the affected cards so unfamiliarity with jargon wouldn't quietly corrupt the results — a fix that turned out to matter as much as the categories themselves.</p>
+
+  <div class="media-placeholder">
+    Add the Card Sort 1.0 results matrix here.
+  </div>
+
+  <p>The results matrix showed cards like <em>Shop by Brand</em>, <em>Shop by Switch</em>, and <em>Shop by Size</em> landing in <em>Products</em> instead of the intended <em>Mechanical Keyboards</em> category — and accessory cards like <em>Keycap Pullers</em> and <em>Wrist Rests</em> scattering into categories I hadn't anticipated. Brand, switch, and size only really make sense in the context of mechanical keyboards specifically, which told me <em>Products</em> was redundant and actively confusing participants rather than helping them. I also saw <em>FAQ</em> get placed inconsistently — a naming problem, since the card didn't make clear it meant FAQs about mechanical keyboards specifically. Everything else landed close to where I'd intended, which was enough signal to move to a sitemap.</p>
+
+  <h2>Step 4 — Sitemap v1</h2>
+  <p>The first sitemap iteration dropped <em>Products</em> entirely — since mechanical keyboards are effectively the site's only product line, a separate top-level category for "products" was adding a layer of indirection nobody needed. I also renamed <em>Creators</em> to <em>Community</em>, leaving room for more community-driven content later, and tightened topic names inside each category, including turning the ambiguous <em>FAQ</em> into a more specific <em>Keyboard FAQ</em>.</p>
+
+  <div class="media-placeholder">
+    Add the Sitemap v1 diagram here.
+  </div>
+
+  <h2>Step 5 — Tree testing, round 1</h2>
+  <p>Next I tested the sitemap directly with a tree test built around three tasks:</p>
+  <ul>
+    <li><strong>Task 1 — Search by brand.</strong> Brand is a major purchase driver for both personas. 7 of 7 participants succeeded directly — strong evidence the content was sitting where it belonged.</li>
+    <li><strong>Task 2 — Find keyboard terminology resources.</strong> Central to the novice persona's entire reason for using the site. Again, 7 of 7 direct successes.</li>
+    <li><strong>Task 3 — Find the FAQ.</strong> This was the one task that struggled: 4 of 7 participants had <em>indirect</em> successes — they eventually reached the right place, but not on their first attempt.</li>
+  </ul>
+
+  <div class="media-placeholder">
+    Add the Treejack 1.0 participant click-path diagram here.
+  </div>
+
+  <p>The indirect successes were actually more informative than a clean failure would have been: participants did end up in the right place, which meant the content's location was correct. The likelier culprit was my task wording — I'd asked participants to find one specific, narrow FAQ item without giving them any visual sense of what it looked like, which sent them wandering before they landed correctly.</p>
+
+  <h2>Step 6 — Tree testing, round 2</h2>
+  <p>I re-ran the same test with a more general version of the Task 3 wording to check that hypothesis. The results confirmed it: indirect successes dropped from 4 of 7 to 1 of 4, and the one remaining indirect path was noticeably shorter than before. Both of the unchanged tasks stayed at 100% direct success.</p>
+
+  <h2>Step 7 — Card sort 2.0</h2>
+  <p>With the tree test results suggesting the categories were sound, I ran a second closed card sort using the refined structure to confirm it. Most cards landed exactly where intended this time — notably, the <em>Shop by...</em> cards that had scattered into <em>Products</em> in the first round now sorted cleanly into <em>Mechanical Keyboards</em>, confirming that removing the redundant category had solved the problem it created.</p>
+
+  <div class="media-placeholder">
+    Add the Card Sort 2.0 results matrix here.
+  </div>
+
+  <h2>Step 8 — Final sitemap</h2>
+  <p>The last iteration made a few small but meaningful adjustments: every item inside <em>Mechanical Keyboards</em> became an action-oriented item rather than a passive label, <em>Community</em> shifted from an audience-based frame ("Our Community") to a content-based one, and <em>About Us</em> became simply <em>About</em> for the same reason. Everything else carried over from the previous sitemap unchanged.</p>
+
+  <div class="media-placeholder">
+    Add the final sitemap diagram here.
+  </div>
+
+  <h2>Step 9 — Wireframes &amp; usability testing</h2>
+  <p>Finally, I built a <a href="https://www.figma.com/proto/0nKrgGl2vky8rEXFdMBRMo/Mechanical-Keyboards-Website-Wireframe?page-id=0%3A1&node-id=2%3A2&viewport=241%2C48%2C0.21&scaling=min-zoom&starting-point-node-id=5%3A787" target="_blank" rel="noopener">clickable Figma wireframe</a> on top of the validated sitemap and tested it with 4 participants on the two highest-frequency tasks: searching by brand and locating the keyboard FAQ. All 4 completed both tasks quickly and without hesitation — the strongest confirmation yet that the underlying category structure, not just the navigation labels, actually matched how people think about the content.</p>
+
+  <div class="media-placeholder">
+    Add wireframe screens and usability test annotations here.
+  </div>
+
+  <div class="impact-grid">
+    <div class="impact-card"><div class="num">5</div><div class="label">rounds of research &amp; validation testing</div></div>
+    <div class="impact-card"><div class="num">6→5</div><div class="label">top-level categories, simplified</div></div>
+    <div class="impact-card"><div class="num">100%</div><div class="label">task success in final usability testing</div></div>
+  </div>
+
+  <h2>Reflection</h2>
+  <ul>
+    <li><strong>Information architecture is the silent hero.</strong> The smallest inconsistency in a navigation path has an outsized effect on how people experience a site. What looks like a trivial structural choice to a researcher can be the entire difference between a confident user and a confused one — a lesson I now apply to anything I design, not just websites.</li>
+    <li><strong>Make sure people understand your content before you test it.</strong> If I'd skipped the pilot card sort, I would have shipped a study that failed for a reason that had nothing to do with my categories — participants simply not knowing keyboard terminology. Catching that early meant the real results reflected the IA, not a vocabulary gap.</li>
+    <li><strong>Account for your own errors as a researcher.</strong> My imprecise task wording in the first tree test nearly read as a content-placement failure when it was actually a question-writing failure. The content held up despite my mistake, but I don't want to rely on that again — a researcher's job is to stay out of the way of the data, not shape it by accident.</li>
+  </ul>
+
+  <div class="callout">
+    <strong>What I'd do differently:</strong> I'd run another round or two of user testing before committing to the hi-fi prototype. The final design tested well, but I still believe there were refinements a further round would have surfaced — ten weeks was enough time to validate the structure, not to exhaust it.
+  </div>
+
+  <p class="muted"><em>Note: this was an independent graduate coursework project, not client or employer work.</em></p>
+</article>
+
+<div class="wrap cs-nav-footer">
+  <a href="case-study-online-scheduling.html">← Previous case study</a>
+  <a href="index.html#work">All case studies →</a>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    &copy; <span id="year"></span> Robert Warren. Built with care.
+  </div>
+</footer>
+
+<script src="assets/js/script.js"></script>
+</body>
+</html>
