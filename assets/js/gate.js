@@ -11,6 +11,41 @@
   } catch (e) {}
 
   document.documentElement.classList.add("gated");
+  // Don't let the browser restore an old scroll position behind the gate.
+  try { history.scrollRestoration = "manual"; } catch (e) {}
+
+  // After unlocking, make sure we land at the top of the page (or at the
+  // #section the link pointed to) no matter what focus / scroll anchoring /
+  // an embedded PDF viewer tries to do. Stops resetting once the visitor scrolls.
+  var userScrolled = false;
+  ["wheel", "touchmove", "keydown", "mousedown"].forEach(function (evt) {
+    window.addEventListener(evt, function () { userScrolled = true; }, { passive: true });
+  });
+
+  function resetScroll() {
+    if (userScrolled) return;
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    var target = null;
+    if (location.hash.length > 1) {
+      try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+    }
+    if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+    root.style.scrollBehavior = prev;
+  }
+
+  function resetScrollSoon() {
+    userScrolled = false;
+    resetScroll();
+    requestAnimationFrame(resetScroll);
+    setTimeout(resetScroll, 150);
+    setTimeout(resetScroll, 600);
+    window.addEventListener("load", resetScroll, { once: true });
+    Array.prototype.forEach.call(document.querySelectorAll("iframe"), function (f) {
+      f.addEventListener("load", resetScroll, { once: true });
+    });
+  }
 
   function sha256Hex(text) {
     var data = new TextEncoder().encode(text);
@@ -29,7 +64,7 @@
       '<p class="gate-hello">Hi there 👋</p>' +
       "<h1>Enter the code to view this portfolio</h1>" +
       '<p class="gate-sub">If you were given a 4-digit code, enter it below.</p>' +
-      '<input class="gate-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" aria-label="4-digit code" autofocus>' +
+      '<input class="gate-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" aria-label="4-digit code">' +
       '<p class="gate-error" role="alert" aria-live="polite"></p>' +
       '<button class="btn btn-primary" type="submit">Unlock</button>' +
       "</form>";
@@ -38,12 +73,15 @@
     var form = gate.querySelector("form");
     var input = gate.querySelector(".gate-input");
     var error = gate.querySelector(".gate-error");
-    input.focus();
+    input.focus({ preventScroll: true });
 
     function unlock() {
       try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+      input.blur();
       document.documentElement.classList.remove("gated");
       gate.remove();
+      try { history.scrollRestoration = "auto"; } catch (e) {}
+      resetScrollSoon();
     }
 
     function check() {
