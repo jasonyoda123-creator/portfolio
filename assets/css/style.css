@@ -718,3 +718,62 @@ footer.site {
   }
   header.site.nav-open .nav-cta { display: none; }
 }
+
+/* ---------- Passcode gate ---------- */
+html.gated body { overflow: hidden; }
+html.gated body > *:not(#gate) { display: none !important; }
+#gate {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--bg);
+}
+#gate::before {
+  content: "";
+  position: absolute;
+  top: -100px;
+  right: -80px;
+  width: 340px;
+  height: 340px;
+  background: var(--accent-soft);
+  border-radius: 42% 58% 63% 37% / 45% 40% 60% 55%;
+}
+.gate-card {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 36px 32px;
+  text-align: center;
+}
+.gate-hello { font-family: var(--font-hand, cursive); font-size: 2rem; font-weight: 700; color: var(--accent); margin: 0; line-height: 1; }
+.gate-card h1 { font-size: 1.3rem; margin: 10px 0 8px; }
+.gate-sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
+.gate-input {
+  width: 100%;
+  font: inherit;
+  font-size: 1.8rem;
+  letter-spacing: 0.6em;
+  text-align: center;
+  padding: 12px 0 12px 0.6em;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.gate-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.gate-error { min-height: 1.4em; margin: 10px 0 14px; color: var(--accent); font-size: 0.88rem; font-weight: 600; }
+.gate-card.shake { animation: gate-shake 0.35s; }
+@keyframes gate-shake {
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
